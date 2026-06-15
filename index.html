@@ -1,0 +1,449 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARCA — Modern Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:   #1a1a18;
+      --cream: #f7f5f0;
+      --sand:  #e8e3d9;
+      --rust:  #c0522a;
+      --muted: #7a7670;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+      background: var(--white); border-bottom: 1px solid var(--sand);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: .05em; cursor:pointer; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .cart-btn {
+      display: flex; align-items: center; gap: .4rem;
+      background: var(--ink); color: var(--white);
+      border: none; padding: .5rem 1.1rem; border-radius: 2rem;
+      font-size: .85rem; font-weight: 500; cursor: pointer; transition: background .2s;
+    }
+    .cart-btn:hover { background: var(--rust); }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 3rem 4rem 2.5rem;
+    }
+    .hero-eyebrow { font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; color: var(--rust); margin-bottom: 1rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: var(--rust); }
+    .hero-sub { color: var(--muted); line-height: 1.65; max-width: 380px; margin-bottom: 2rem; }
+    .btn-primary {
+      display: inline-block; background: var(--ink); color: var(--white);
+      padding: .8rem 2rem; border-radius: 2rem; text-decoration: none;
+      font-weight: 500; font-size: .95rem; transition: background .2s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--rust); }
+    .hero-image {
+      background: var(--sand);
+      background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80');
+      background-size: cover; background-position: center;
+    }
+
+    /* SECTIONS */
+    section { padding: 4rem 2.5rem; scroll-margin-top: 64px; }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; }
+    .section-link { font-size: .85rem; color: var(--rust); text-decoration: none; font-weight: 500; }
+    .section-link:hover { text-decoration: underline; }
+
+    /* SECTION DIVIDER */
+    .section-divider {
+      border: none; border-top: 2px solid var(--sand); margin: 0 2.5rem;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+    .product-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+    .product-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--sand); display: block; }
+    .product-info { padding: 1rem; }
+    .product-name { font-weight: 500; font-size: .95rem; margin-bottom: .3rem; }
+    .product-category { font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .add-btn {
+      background: var(--ink); color: var(--white);
+      border: none; border-radius: 50%; width: 34px; height: 34px;
+      font-size: 1.2rem; cursor: pointer; transition: background .2s;
+    }
+    .add-btn:hover { background: var(--rust); }
+    .badge {
+      display: inline-block; background: var(--rust); color: var(--white);
+      font-size: .65rem; font-weight: 600; padding: .2rem .5rem;
+      border-radius: 1rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem;
+    }
+
+    /* CATEGORIES */
+    .categories { background: var(--ink); }
+    .categories .section-title { color: var(--white); }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cat-card { border-radius: 10px; overflow: hidden; position: relative; aspect-ratio: 1; cursor: pointer; }
+    .cat-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); transition: filter .3s, transform .3s; }
+    .cat-card:hover img { filter: brightness(.5); transform: scale(1.04); }
+    .cat-label {
+      position: absolute; bottom: 1rem; left: 1rem;
+      color: var(--white); font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; pointer-events: none;
+    }
+
+    /* BANNER */
+    .banner {
+      background: var(--rust); color: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .banner-text h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: .4rem; }
+    .banner-text p { opacity: .85; }
+    .btn-light {
+      background: var(--white); color: var(--rust);
+      padding: .75rem 1.8rem; border-radius: 2rem;
+      font-weight: 600; font-size: .9rem; border: none; cursor: pointer; transition: opacity .2s;
+    }
+    .btn-light:hover { opacity: .88; }
+
+    /* SECTION LABEL TAG */
+    .section-tag {
+      display: inline-block; background: var(--sand); color: var(--muted);
+      font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+      padding: .25rem .7rem; border-radius: 1rem; margin-bottom: .6rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink); color: var(--sand);
+      padding: 3rem 2.5rem; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem;
+    }
+    .footer-brand .nav-logo { color: var(--white); display: block; margin-bottom: .7rem; }
+    .footer-brand p { font-size: .85rem; opacity: .6; line-height: 1.6; }
+    footer h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; color: var(--muted); }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    footer ul a { color: var(--sand); text-decoration: none; font-size: .88rem; opacity: .7; transition: opacity .2s; }
+    footer ul a:hover { opacity: 1; color: var(--rust); }
+    .footer-bottom {
+      background: var(--ink); color: var(--muted);
+      text-align: center; font-size: .8rem;
+      padding: 1rem 2.5rem; border-top: 1px solid #2a2a28;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { min-height: 260px; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">MARCA</span>
+  <ul class="nav-links">
+    <li><a href="#women">Women</a></li>
+    <li><a href="#men">Men</a></li>
+    <li><a href="#accessories">Accessories</a></li>
+    <li><a href="#sale">Sale</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn">🛍 Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Summer Collection 2026</p>
+    <h1 class="hero-title">Dress for the <em>life you want</em></h1>
+    <p class="hero-sub">Thoughtfully made, built to last — pieces that move with you from morning to midnight.</p>
+    <a href="#new-arrivals" class="btn-primary">Shop Now</a>
+  </div>
+  <div class="hero-image"></div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section id="new-arrivals">
+  <div class="section-header">
+    <h2 class="section-title">New Arrivals</h2>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80" alt="Linen Shirt"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Linen Relaxed Shirt</p>
+        <p class="product-category">Men · Tops</p>
+        <div class="product-footer">
+          <span class="product-price">₹7,499</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Wrap Dress"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Silk Wrap Dress</p>
+        <p class="product-category">Women · Dresses</p>
+        <div class="product-footer">
+          <span class="product-price">₹12,199</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers"/>
+      <div class="product-info">
+        <p class="product-name">Canvas Low-Top</p>
+        <p class="product-category">Unisex · Footwear</p>
+        <div class="product-footer">
+          <span class="product-price">₹9,399</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" alt="Backpack"/>
+      <div class="product-info">
+        <p class="product-name">Waxed Canvas Bag</p>
+        <p class="product-category">Accessories</p>
+        <div class="product-footer">
+          <span class="product-price">₹16,649</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header">
+    <h2 class="section-title">Shop by Category</h2>
+    <a href="#" class="section-link" style="color:var(--rust)">Browse all →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="document.getElementById('women').scrollIntoView({behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Women"/>
+      <span class="cat-label">Women</span>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('men').scrollIntoView({behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=500&q=80" alt="Men"/>
+      <span class="cat-label">Men</span>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('accessories').scrollIntoView({behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80" alt="Accessories"/>
+      <span class="cat-label">Accessories</span>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('sale').scrollIntoView({behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&q=80" alt="Sale"/>
+      <span class="cat-label">Sale</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="banner">
+  <div class="banner-text">
+    <h2>30% off everything this week</h2>
+    <p>Use code <strong>SUMMER30</strong> at checkout. Ends Sunday.</p>
+  </div>
+  <button class="btn-light">Claim Offer</button>
+</section>
+
+<!-- BESTSELLERS -->
+<section id="bestsellers">
+  <div class="section-header">
+    <h2 class="section-title">Bestsellers</h2>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80" alt="Trench Coat"/>
+      <div class="product-info">
+        <span class="badge" style="background:#4a6741">Best</span>
+        <p class="product-name">Classic Trench Coat</p>
+        <p class="product-category">Outerwear</p>
+        <div class="product-footer">
+          <span class="product-price">₹22,249</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b1e50?w=400&q=80" alt="Tote Bag"/>
+      <div class="product-info">
+        <span class="badge" style="background:#4a6741">Best</span>
+        <p class="product-name">Leather Tote</p>
+        <p class="product-category">Bags</p>
+        <div class="product-footer">
+          <span class="product-price">₹14,699</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80" alt="Knit Sweater"/>
+      <div class="product-info">
+        <p class="product-name">Merino Knit Sweater</p>
+        <p class="product-category">Women · Knitwear</p>
+        <div class="product-footer">
+          <span class="product-price">₹10,849</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Chinos"/>
+      <div class="product-info">
+        <p class="product-name">Slim Chinos</p>
+        <p class="product-category">Men · Bottoms</p>
+        <div class="product-footer">
+          <span class="product-price">₹7,999</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ══════════════ WOMEN SECTION ══════════════ -->
+<section id="women">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Category</span>
+      <h2 class="section-title">Women</h2>
+    </div>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Wrap Dress"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Silk Wrap Dress</p>
+        <p class="product-category">Women · Dresses</p>
+        <div class="product-footer"><span class="product-price">₹12,199</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80" alt="Knit Sweater"/>
+      <div class="product-info">
+        <p class="product-name">Merino Knit Sweater</p>
+        <p class="product-category">Women · Knitwear</p>
+        <div class="product-footer"><span class="product-price">₹10,849</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Summer Top"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Floral Sundress</p>
+        <p class="product-category">Women · Dresses</p>
+        <div class="product-footer"><span class="product-price">₹8,499</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80" alt="Coat"/>
+      <div class="product-info">
+        <p class="product-name">Classic Trench Coat</p>
+        <p class="product-category">Women · Outerwear</p>
+        <div class="product-footer"><span class="product-price">₹22,249</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=400&q=80" alt="Linen Pants"/>
+      <div class="product-info">
+        <p class="product-name">Linen Wide Pants</p>
+        <p class="product-category">Women · Bottoms</p>
+        <div class="product-footer"><span class="product-price">₹6,999</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4b1e50?w=400&q=80" alt="Tote"/>
+      <div class="product-info">
+        <p class="product-name">Leather Tote</p>
+        <p class="product-category">Women · Bags</p>
+        <div class="product-footer"><span class="product-price">₹14,699</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- ══════════════ MEN SECTION ══════════════ -->
+<section id="men">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Category</span>
+      <h2 class="section-title">Men</h2>
+    </div>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80" alt="Linen Shirt"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Linen Relaxed Shirt</p>
+        <p class="product-category">Men · Tops</p>
+        <div class="product-footer"><span class="product-price">₹7,499</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Chinos"/>
+      <div class="product-info">
+        <p class="product-name">Slim Chinos</p>
+        <p class="product-category">Men · Bottoms</p>
+        <div class="product-footer"><span class="product-price">₹7,999</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=400&q=80" alt="Men Jacket"/>
+      <div class="product-info">
+        <span class="badge">New</span>
+        <p class="product-name">Utility Jacket</p>
+        <p class="product-category">Men · Outerwear</p>
+        <div class="product-footer"><span class="product-price">₹18,499</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers"/>
+      <div class="product-info">
+        <p class="product-name">Canvas Low-Top</p>
+        <p class="product-category">Men · Footwear</p>
+        <div class="product-footer"><span class="product-price">₹9,399</span><button class="add-btn">+</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1507003211169-<button>
